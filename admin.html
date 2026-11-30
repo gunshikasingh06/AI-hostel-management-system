@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - Hostel System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-body">
+    <div class="card admin-container">
+        <div class="admin-header">
+            <h2>Admin Allocation Dashboard</h2>
+            <a href="/" class="link-btn" style="width: auto; padding: 6px 14px; margin: 0;">Home</a>
+        </div>
+        
+        <form action="/allocate" method="POST">
+            <button type="submit" class="btn">Run AI Allocation Engine</button>
+        </form>
+        
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>Gender</th>
+                <th>Branch</th>
+                <th>Sleep Preference</th>
+                <th>Assigned Room</th>
+            </tr>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td><strong>{{ s.name }}</strong></td>
+                <td>{{ s.gender }}</td>
+                <td>{{ s.branch }}</td>
+                <td>{{ s.sleep_habit }}</td>
+                <td>
+                    {% if s.room_number %}
+                        <span class="badge-assigned">Room {{ s.room_number }}</span>
+                    {% else %}
+                        <span class="badge-unallocated">Unallocated</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    </script>
+</body>
+</html>

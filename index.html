@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hostel Allocation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="index-body">
+    <div class="card index-card">
+        <div class="index-top">
+            <label class="theme-switch">
+                <span>Dark Mode</span>
+                <div class="switch">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="slider"></span>
+                </div>
+            </label>
+        </div>
+        
+        <div class="index-content">
+            <h2>AI Hostel Room Management System</h2>
+            
+            <div class="index-actions" style="margin-top: 40px;">
+                <a href="/register" class="link-btn">Student Registration</a>
+                <a href="/admin" class="link-btn">Admin Dashboard</a>
+            </div>
+        </div>
+
+        <div></div>
+    </div>
+
+    <script>
+        const toggle = document.getElementById('themeToggle');
+        
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            toggle.checked = true;
+        }
+
+        toggle.addEventListener('change', function(e) {
+            if (e.target.checked) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>

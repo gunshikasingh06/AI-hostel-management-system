@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="register-body">
+    <div class="card register-card">
+        <h2>Student Registration</h2>
+        <form method="POST">
+            <label>Full Name:</label>
+            <input type="text" name="name" required>
+            
+            <label>Gender:</label>
+            <select name="gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+            
+            <label>Branch:</label>
+            <input type="text" name="branch" required>
+            
+            <label>Sleep Habit:</label>
+            <select name="sleep_habit">
+                <option value="Early">Early Sleeper</option>
+                <option value="Night">Night Owl</option>
+            </select>
+            
+            <button type="submit" class="btn btn-block">Submit Details</button>
+        </form>
+        <a href="/" class="back-link">Back to Home</a>
+    </div>
+
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    </script>
+</body>
+</html>
